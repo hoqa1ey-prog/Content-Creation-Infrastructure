@@ -1,0 +1,48 @@
+# ===== بايثون =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.pytest_cache/
+
+# ===== موديلات الذكاء الاصطناعي (كبيرة جدا، بتتنزل عند التشغيل) =====
+models/
+weights/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.gguf
+*.safetensors
+*.h5
+
+# ===== ملفات صوت وفيديو كبيرة =====
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+
+# ===== مخرجات مؤقتة =====
+output/
+temp/
+tmp/
+*.log
+*.part
+
+# ===== إعدادات النظام =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
