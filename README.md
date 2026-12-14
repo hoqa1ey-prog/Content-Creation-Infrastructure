@@ -144,7 +144,11 @@ npx ffmpeg-skill doctor                # يقولك إيه الناقص على �
 
 ### إزاي بنستخدمه في شغلنا
 
-بدل ما نكتب أوامر FFmpeg بإيدينا، بنستخدم أداة واحدة لكل خطوة، وكل أداة بتتأكد من ناتجها:
+**القرار النهائي (14 ديسمبر 2026):** الأداة معتمدة في **القص** (`--accurate`) و**حرق الكابشن**
+(`--position top`) و**الفحص** (`check.py`). **التصدير النهائي بيفضل بأوامرنا في `Video_Automation/`
+على 24 إطار/ث، ومش بنستخدم `export.py --preset`** لأن بريستات المنصات بتحوّل الفريم لـ30 إطار/ث.
+
+كل خطوة أداة واحدة، وكل أداة بتتأكد من ناتجها:
 
 ```bash
 S=~/.claude/skills/ffmpeg-skill/scripts
@@ -158,8 +162,8 @@ python3 $S/fit.py clip.mp4 --aspect 9:16 --width 1080 --fit crop -o clip_916.mp4
 # 3) كابشن عربي محروق (التوقيتات في ملف نصي)
 python3 $S/caption.py clip_916.mp4 --text cues.txt --platform reels --max-lines 2 -o final.mp4
 
-# 4) تصدير للمنصات: reels / shorts / tiktok / youtube
-python3 $S/export.py final.mp4 --preset reels -o delivered.mp4
+# 4) التصدير النهائي: بأوامرنا على 24 إطار/ث (مش بريستات الأداة)
+#    القالب: Video_Automation/vertical_video_ffmpeg.sh
 
 # 5) فحص أي فيديو قبل التسليم
 python3 $S/check.py delivered.mp4 --platform reels
@@ -178,7 +182,7 @@ python3 $S/check.py delivered.mp4 --platform reels
 | قص 5 ثواني | `cut.py --start 0:10 --end 0:15 --accurate` | 5.000 ث بالظبط، 1080×1920، صوت سليم |
 | نسخة 9:16 | `fit.py --aspect 9:16 --width 1080 --fit crop` | 1080×1920، صفر قص لأن المصدر أصلاً 9:16 |
 | كابشن عربي محروق | `caption.py --text cues.txt --platform reels` | النص طلع متصل ومرتّب صح، جوه المنطقة الآمنة |
-| تصدير ريلز كامل | `export.py --preset reels` | 57.46 ث، 1080×1920، 30 إطار/ث، h264 + AAC، الصوت زي المصدر |
+| تصدير ريلز كامل | `export.py --preset reels` | 57.46 ث، 1080×1920، 30 إطار/ث، h264 + AAC، الصوت زي المصدر. **مش معتمد للتسليم** لأنه بيحوّل 24→30 إطار/ث |
 
 ### ملاحظات لازم تتقري قبل الاستخدام
 
@@ -188,6 +192,7 @@ python3 $S/check.py delivered.mp4 --platform reels
   وبعض البرامج بتظهرها. للمقطع المضبوط استخدم `--accurate`.
 - **الجهاز بتاعنا:** `doctor` بيقول 89 قدرة موجودة و2 مطلوبة ناقصة (`vidstabdetect`،
   `vidstabtransform`، دول بتوع تثبيت الصورة بس). لو احتجنا التثبيت لازم بناء FFmpeg أوسع.
+- **الإطارات:** بريستات `export.py` بتطلع 30 إطار/ث دايمًا، وإحنا ملتزمين بـ24 إطار/ث، فالتصدير النهائي بأوامرنا.
 - **السرعة:** تصدير ريلز كامل 57 ثانية بياخد حوالي دقيقتين على المعالج عندنا.
 - **الكابشن على نسخة فيها كابشن محروق:** بيتداخل مع الكابشن القديم. إما `--position top`،
   أو الكابشن يتحرق على النسخة اللي لسه من غير كابشن.
