@@ -1,0 +1,20 @@
+name: Build check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python and shell scripts
+        shell: bash
+        run: |
+          set -e
+          python3 -m compileall -q .
+          find . -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+          echo 'Scripts validated'
